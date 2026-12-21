@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIWAY — учебный дневник</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap">
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<style>
+:root{--b:#7c4dff;--o:#ff5cc8;--tx:#21153d;--mut:#74689a;--bg1:#f6f1ff;--bg2:#ffeaf8;--gl:rgba(255,255,255,.62);--gb:rgba(255,255,255,.95);--line:rgba(124,77,255,.2);--bg:rgba(124,77,255,.07);--sh:0 12px 40px rgba(124,77,255,.15)}
+:root[data-theme=dark]{--tx:#eef2ff;--mut:#a79cc8;--bg1:#09051a;--bg2:#2b0f48;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--bg:rgba(255,255,255,.05);--sh:0 14px 50px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,.hd{font-family:Unbounded,Manrope,sans-serif}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+:root[data-theme=dark] .blob{opacity:.75;mix-blend-mode:screen}
+.b1{width:420px;height:420px;background:#a78bfa;left:-100px;top:-80px}.b2{width:380px;height:380px;background:#f9a8d4;right:-80px;top:30%;animation-delay:-5s}.b3{width:320px;height:320px;background:#67e8f9;left:40%;bottom:-120px;animation-delay:-9s;opacity:.3}
+@keyframes fl{to{transform:translate(80px,50px) scale(1.25)}}
+.stars{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 1s;background-image:radial-gradient(2px 2px at 40px 60px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 150px,#fff,transparent),radial-gradient(2px 2px at 220px 40px,#f5d0fe,transparent),radial-gradient(1.5px 1.5px at 90px 230px,#c4b5fd,transparent);background-size:280px 280px;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{filter:brightness(.4)}}:root[data-theme=dark] .stars{opacity:1}
+.aura{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,92,200,.3),rgba(124,77,255,.18) 45%,transparent 70%);filter:blur(24px);transform:translate(var(--cx,60vw),var(--cy,30vh)) translate(-50%,-50%);transition:transform .3s ease-out}
+:root[data-theme=dark] .aura{mix-blend-mode:screen}
+.sp{position:fixed;bottom:-14px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff,var(--c) 45%,transparent 72%);pointer-events:none;z-index:-1;opacity:0;animation:rise var(--t) linear forwards}@keyframes rise{10%{opacity:.9}to{opacity:0;transform:translate(var(--x),-110vh)}}
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:99;animation:cf 1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
+.g{background:linear-gradient(135deg,#4c1d95,#7c4dff 55%,#ff5cc8)}
+#auth{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.box,.card{position:relative;background:var(--gl);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--gb);box-shadow:var(--sh);border-radius:24px;padding:18px;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.box{width:100%;max-width:370px;display:flex;flex-direction:column;gap:10px}
+.box h1,nav h1{font-size:24px;background:linear-gradient(90deg,var(--b),var(--o),#67e8f9,var(--b));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,92,200,.22),rgba(124,77,255,.12) 45%,transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}.card:hover::before{opacity:1}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes rot{to{--a:360deg}}
+.st .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 62%,var(--o),#fff,var(--b),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4.5s linear infinite;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,92,200,.8))}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--gl);color:var(--tx);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(124,77,255,.25)}option{color:#21153d}
+button{border:0;border-radius:14px;padding:10px 16px;font:700 14px Manrope,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--b),var(--o));box-shadow:0 8px 22px rgba(255,92,200,.3);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+button:hover{transform:translateY(-2px) scale(1.04)}button:active{transform:scale(.95)}
+button.s{background:var(--gl);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+#app{display:none;grid-template-columns:250px 1fr;gap:22px;padding:22px;min-height:100vh}
+nav.card{position:sticky;top:22px;height:calc(100vh - 44px);display:flex;flex-direction:column;gap:8px}
+#nv{position:relative;display:flex;flex-direction:column;gap:4px}
+.ind{position:absolute;left:0;right:0;height:44px;border-radius:14px;background:linear-gradient(120deg,var(--b),var(--o));box-shadow:0 8px 22px rgba(124,77,255,.35),0 0 32px rgba(255,92,200,.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#nv button{position:relative;z-index:1;height:44px;text-align:left;background:none;box-shadow:none;color:var(--tx);padding:0 14px;display:flex;align-items:center;gap:12px}
+#nv button svg{width:19px;height:19px;stroke-width:1.8;flex-shrink:0}
+#nv button:hover{transform:translateX(4px)}#nv button.on{color:#fff}
+.sw{position:relative;display:flex;margin-top:auto;padding:4px;border-radius:30px;background:var(--gl);border:1px solid var(--gb)}
+.sw button{position:relative;z-index:1;flex:1;background:none;box-shadow:none;color:var(--tx);padding:9px 6px;font-size:13px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:7px}.sw button svg{width:16px;height:16px;stroke-width:1.8}.sw button.on{color:#fff}.sw button:hover{transform:none}
+.th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:24px;background:linear-gradient(120deg,var(--b),var(--o));box-shadow:0 0 24px rgba(255,92,200,.6);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.sw[data-v=dark] .th{transform:translateX(100%)}
+main{display:grid;gap:18px;align-content:start;min-width:0}
+.p{display:none;gap:16px;align-content:start}
+.p.on{display:grid;animation:pg .75s cubic-bezier(.2,.9,.3,1) both}.p.out{animation:po .28s ease-in forwards}
+@keyframes pg{from{opacity:0;transform:translateX(var(--dx,30px)) scale(.97);filter:blur(10px)}}@keyframes po{to{opacity:0;transform:translateX(var(--dx,-30px)) scale(.97);filter:blur(10px)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 180px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.st b{display:block;font:700 30px Unbounded,sans-serif;background:linear-gradient(120deg,var(--b),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b),var(--o),var(--b));background-size:200% 100%;animation:sh 3s linear infinite;transition:width .6s}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ch{display:flex;align-items:flex-end;gap:4px;height:200px;border-bottom:2px solid var(--line);margin-top:10px}
+.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bc small{font-size:11px;margin-top:4px;color:var(--mut)}.bc small.month{writing-mode:vertical-rl;font-size:9px}
+.bc i{width:100%;border-radius:10px 10px 3px 3px;background:linear-gradient(var(--o),var(--b));min-height:3px;animation:up 1s cubic-bezier(.2,.9,.3,1.2) both}@keyframes up{from{height:0!important}}
+.log{height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--bg);padding:10px;border-radius:16px}
+.m{max-width:85%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;background:var(--gl);border:1px solid var(--line)}
+.m.u{align-self:flex-end;background:linear-gradient(120deg,var(--b),var(--o));color:#fff;border:0}
+.em{display:flex;gap:6px}.em button{font-size:26px;flex:1;background:var(--gl);border:1px solid var(--line);box-shadow:none}.em button:hover{transform:translateY(-6px) scale(1.2) rotate(-6deg)}
+.done{opacity:.5;text-decoration:line-through}
+#timer{font:800 38px Unbounded,sans-serif;min-width:130px;text-align:center;background:linear-gradient(120deg,var(--b),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:var(--b);font-weight:700;margin-right:12px}
+@media(max-width:820px){#app{grid-template-columns:1fr;padding:12px}nav.card{position:static;height:auto}#nv{flex-direction:row;overflow-x:auto}.ind{display:none}#nv button{flex:none;white-space:nowrap}#nv button.on{background:linear-gradient(120deg,var(--b),var(--o))}}
+</style><link rel="manifest" href="/manifest.json"></head><body>
+<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="stars"></i><i class="aura" id="aura"></i>
+<div id="auth" class="g"><form id="af" class="box"><h1>UNIWAY</h1>
+<input id="rn" placeholder="Аты-жөні" hidden><input id="ru" placeholder="Университет" hidden>
+<input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Пароль (6+ символов)" required>
+<button id="go">Войти</button><button type="button" class="s" id="sw">Регистрация</button><div id="er" style="color:#b91c1c"></div></form></div>
+<div id="app"><nav class="card"><h1>UNIWAY</h1><div id="nv"><i class="ind" id="ind"></i>
+<button class="on" data-t="home"><i data-lucide="house"></i> Главная</button>
+<button data-t="sub"><i data-lucide="book-open"></i> Предметы</button>
+<button data-t="task"><i data-lucide="list-checks"></i> Задачи</button>
+<button data-t="sch"><i data-lucide="calendar-days"></i> Расписание</button>
+<button data-t="ai"><i data-lucide="sparkles"></i> ИИ-помощник</button>
+<button data-t="sl"><i data-lucide="presentation"></i> ИИ-презентации</button>
+<button data-t="su"><i data-lucide="heart-handshake"></i> ИИ-поддержка</button>
+<button data-t="prof"><i data-lucide="user-round"></i> Профиль</button>
+</div><div class="sw" id="tsw"><i class="th"></i><button data-v="light"><i data-lucide="sun"></i> Светлая</button><button data-v="dark"><i data-lucide="moon"></i> Тёмная</button></div></nav>
+<main>
+<section class="p on" id="p-home">
+<div class="card" id="mood"><b>Как настроение сегодня?</b><div class="em" style="margin-top:8px"><button onclick="mood(1)">😞</button><button onclick="mood(2)">😕</button><button onclick="mood(3)">😐</button><button onclick="mood(4)">🙂</button><button onclick="mood(5)">😄</button></div></div>
+<div class="card" id="tip" style="display:none"></div><div class="st" id="st"></div>
+<div class="card"><b>Таймер учёбы</b><div class="row" style="margin-top:8px"><input id="tm" type="number" min="1" value="25" style="max-width:90px"><span id="timer">25:00</span><button id="ts">Старт</button><button class="s" id="tr">Сброс</button></div></div>
+<div class="card"><b>Карта студента</b><div class="row" style="margin:8px 0"><select id="city"><option value="almaty">Алматы</option><option value="astana">Астана</option><option value="shymkent">Шымкент</option><option value="karaganda">Караганда</option><option value="aktobe">Актобе</option></select></div><div id="ml"></div></div></section>
+<section class="p" id="p-sub"><div class="card"><form id="fs" class="row"><input id="sn" placeholder="Название предмета" required><button>+ Добавить предмет</button></form></div><div class="card" id="sl-list"></div></section>
+<section class="p" id="p-task"><div class="card"><form id="ft" class="row"><input id="tt" placeholder="Название задания" required><select id="ts2" class="subj" required></select><input id="td" type="datetime-local" required><select id="tp"><option value="1">Низкая</option><option value="2" selected>Средняя</option><option value="3">Максимальная</option></select><button>Добавить задачу</button></form></div>
+<div class="card"><div id="tc" style="margin-bottom:8px"></div><div class="row" id="flt"><button class="s" data-f="all">Все</button><button class="s" data-f="today">Сегодня</button><button class="s" data-f="up">Предстоящие</button><button class="s" data-f="done">Выполненные</button></div><div id="tl"></div></div></section>
+<section class="p" id="p-sch"><div class="card"><form id="fc" class="row"><select id="cd"><option>Понедельник</option><option>Вторник</option><option>Среда</option><option>Четверг</option><option>Пятница</option><option>Суббота</option></select><input id="c1" type="time" value="09:00"><input id="c2" type="time" value="10:30"><select id="cs" class="subj" required></select><button>Добавить</button></form></div><div id="sc" style="display:grid;gap:14px"></div></section>
+<section class="p" id="p-ai"><div class="card"><div class="row" id="aim"><button data-m="study">Study Help AI</button><button class="s" data-m="summary">Text Summary AI</button><button class="s" data-m="ideas">Idea Generator AI</button><button class="s" data-m="english">English Tutor AI</button><button class="s" data-m="open">Open AI</button></div><p id="aid" style="margin-top:8px"></p></div><div class="card" id="ai-box"></div></section>
+<section class="p" id="p-sl"><div class="card"><b>Presentation Maker AI — план и содержание презентации</b><form id="fp" class="row" style="margin-top:8px"><input id="pt" placeholder="Тема" required><input id="ps" placeholder="Стиль (строгий, яркий...)"><input id="pn2" type="number" min="3" max="20" value="8" style="max-width:90px"><button>Сделать шаблон</button></form></div><div class="card" id="sl-box"></div></section>
+<section class="p" id="p-su"><div class="card"><b>Psychology Bot AI — настроение и поддержка</b><div class="em" style="margin:8px 0"><button onclick="mood(1)">😞</button><button onclick="mood(2)">😕</button><button onclick="mood(3)">😐</button><button onclick="mood(4)">🙂</button><button onclick="mood(5)">😄</button></div></div><div class="card" id="su-box"></div></section>
+<section class="p" id="p-prof"><div style="display:grid;gap:14px"><div class="card"><b>Профиль</b><div class="row" style="margin:10px 0"><img id="av" alt="" style="width:84px;height:84px;border-radius:50%;object-fit:cover;background:#dbeafe;flex:none"><input type="file" id="avf" accept="image/*"></div><div class="row" style="margin:8px 0"><input id="pn" placeholder="Имя и фамилия"><input id="pu" placeholder="Университет"></div><button id="psv">Сохранить</button>
+<p style="margin-top:12px"><label><input type="checkbox" id="nt" style="width:auto"> Уведомления о дедлайнах (24 / 12 / 2 часа)</label></p><button class="s" style="margin-top:10px" id="out">Выйти из аккаунта</button></div>
+<div class="card"><b id="lv"></b><p id="ms" style="margin-top:10px"></p><button class="s" id="an" style="margin-top:10px">ИИ-анализ по предметам</button><p id="ant" style="margin-top:8px;white-space:pre-wrap"></p></div></div>
+<div class="card"><div class="row"><b style="flex:3">Продуктивность</b><button class="s" data-c="week">Неделя</button><button class="s" data-c="month">Месяц</button></div><div class="ch" id="chart"></div></div></section>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),T=()=>localStorage.uw,today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,m='GET',b){
+  const r=await fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T()},body:b?JSON.stringify(b):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status==401&&T()){localStorage.removeItem('uw');location.reload()}throw Error(d.error||'Ошибка')}
+  return d;
+}
+let S,F='all',CM='week',reg=0;
+$('#sw').onclick=()=>{reg=!reg;$('#rn').hidden=$('#ru').hidden=!reg;$('#go').textContent=reg?'Создать аккаунт':'Войти';$('#sw').textContent=reg?'Уже есть аккаунт':'Регистрация'};
+$('#af').onsubmit=async e=>{e.preventDefault();try{
+  const d=await api(reg?'register':'login','POST',{email:$('#em').value,password:$('#pw').value,name:$('#rn').value,university:$('#ru').value});
+  localStorage.uw=d.token;start()}catch(x){$('#er').textContent=x.message}};
+async function reload(){S=await api('all');render()}
+async function start(){
+  if(!T())return;S=await api('all');$('#auth').style.display='none';$('#app').style.display='grid';requestAnimationFrame(ind);
+  api('beat','POST');render();
+}
+const order=[...document.querySelectorAll('#nv [data-t]')].map(b=>b.dataset.t);let cur='home',busy=0;
+function ind(){const b=document.querySelector('#nv .on');if(b)$('#ind').style.transform=`translateY(${b.offsetTop}px)`}
+document.querySelectorAll('#nv [data-t]').forEach(b=>b.onclick=()=>{const nx=b.dataset.t;if(nx==cur||busy)return;busy=1;const dir=order.indexOf(nx)>order.indexOf(cur)?1:-1,old=$('#p-'+cur),nw=$('#p-'+nx);
+  document.querySelectorAll('#nv button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ind();cur=nx;old.style.setProperty('--dx',-40*dir+'px');old.classList.add('out');
+  setTimeout(()=>{old.classList.remove('on','out');nw.style.setProperty('--dx',40*dir+'px');nw.classList.add('on');nw.querySelectorAll('.card').forEach((c,k)=>c.style.animationDelay=k*.08+'s');busy=0},290)});
+addEventListener('resize',ind);
+const dn=()=>S.tasks.filter(t=>t.done).length;
+function render(){
+  const dayN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][new Date().getDay()];
+  const up=S.tasks.filter(t=>!t.done).sort((a,b)=>a.deadline>b.deadline?1:-1)[0];
+  $('#st').innerHTML=`<div class=card>Всего задач<b>${S.tasks.length}</b></div><div class=card>Выполнено<b>${dn()}</b></div><div class=card>Ближайший дедлайн<b style="font-size:15px">${up?esc(up.title)+'<br>'+up.deadline.replace('T',' '):'—'}</b></div><div class=card>Занятий сегодня<b>${S.schedule.filter(x=>x.day==dayN).length}</b></div>`;
+  $('#mood').style.display=S.moods.some(m=>m.day==today())?'none':'block';
+  document.querySelectorAll('.subj').forEach(s=>s.innerHTML=S.subjects.map(x=>`<option>${esc(x.name)}</option>`).join(''));
+  $('#sl-list').innerHTML=S.subjects.map(s=>{
+    const a=S.tasks.filter(t=>t.subject==s.name),d=a.filter(t=>t.done).length,p=a.length?Math.round(d/a.length*100):0;
+    return `<div class=it style="display:block"><div class=it style="border:0;padding:0"><b>${esc(s.name)}</b><span>${p}% · ${d}/${a.length} <button class=s onclick="del('subjects',${s.id})">✕</button></span></div><div class=bar><i style="width:${p}%"></i></div></div>`}).join('')||'<p>Предметов пока нет</p>';
+  const t0=today(),L=S.tasks.filter(t=>F=='all'||(F=='done'?t.done:F=='today'?!t.done&&t.deadline.slice(0,10)==t0:!t.done&&t.deadline.slice(0,10)>t0)).sort((a,b)=>a.deadline>b.deadline?1:-1);
+  $('#tc').textContent=`Всего: ${S.tasks.length} · выполнено: ${dn()} · осталось: ${S.tasks.length-dn()}`;
+  $('#tl').innerHTML=L.map(t=>`<div class=it><label class="${t.done?'done':''}"><input type=checkbox style="width:auto" ${t.done?'checked':''} onchange="tog(${t.id},this.checked)"> <b>${esc(t.title)}</b> · ${esc(t.subject)} · ${t.deadline.replace('T',' ')} · ${{1:'низкая',2:'средняя',3:'максимальная'}[t.priority]}</label><button class=s onclick="del('tasks',${t.id})">✕</button></div>`).join('')||'<p>Задач нет</p>';
+  $('#sc').innerHTML=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'].map(d=>{
+    const a=S.schedule.filter(x=>x.day==d).sort((a,b)=>a.start>b.start?1:-1);
+    return `<div class=card><b>${d}</b>${a.map(x=>`<div class=it><span>${x.start}–${x.finish} ${esc(x.subject)}</span><button class=s onclick="del('schedule',${x.id})">✕</button></div>`).join('')||'<p>—</p>'}</div>`}).join('');
+  const done=dn(),lv=Math.floor(done/5)+1;
+  $('#pn').value=S.user.name||'';S.user.avatar?$('#av').src=S.user.avatar:$('#av').removeAttribute('src');$('#pu').value=S.user.university||'';
+  $('#lv').innerHTML=`Уровень ${lv}<div class=bar><i style="width:${done%5*20}%"></i></div><span style="font-weight:400">До следующего уровня: ${5-done%5} задач</span>`;
+  $('#ms').innerHTML=`Моя статистика: выполнено <b>${done}</b> · осталось <b>${S.tasks.length-done}</b> · активных дней <b>${S.visits.length}</b>`;
+  const n=CM=='week'?7:30,v=[];
+  for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10),dt=new Date(d+'T12:00:00');
+    v.push([d,Math.round(((S.visits.find(x=>x.day==d)||{}).seconds||0)/60)+10*S.tasks.filter(t=>t.done_at==d).length,CM=='week'?['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()]:d.slice(8)+'.'+d.slice(5,7)])}
+  const mx=Math.max(1,...v.map(x=>x[1]));
+  $('#chart').innerHTML=v.map(x=>`<div class="bc"><i title="${x[0]}: ${x[1]}" style="height:${x[1]/mx*75}%"></i><small class="${CM}">${x[2]}</small></div>`).join('');
+}
+async function add(t,b){await api('t/'+t,'POST',b);reload()}
+async function del(t,id){await api('t/'+t+'/'+id,'DELETE');reload()}
+async function tog(id,c){await api('t/tasks/'+id,'PATCH',{done:c?1:0,done_at:c?today():null});if(c)boom();reload()}
+$('#fs').onsubmit=e=>{e.preventDefault();add('subjects',{name:$('#sn').value.trim()});$('#sn').value=''};
+$('#ft').onsubmit=e=>{e.preventDefault();add('tasks',{title:$('#tt').value.trim(),subject:$('#ts2').value,deadline:$('#td').value,priority:$('#tp').value,done:0});$('#tt').value=''};
+$('#fc').onsubmit=e=>{e.preventDefault();add('schedule',{day:$('#cd').value,start:$('#c1').value,finish:$('#c2').value,subject:$('#cs').value})};
+document.querySelectorAll('#flt [data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;render()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{CM=b.dataset.c;render()});
+$('#psv').onclick=async()=>{await api('profile','PUT',{name:$('#pn').value,university:$('#pu').value});reload()};
+$('#out').onclick=()=>{localStorage.removeItem('uw');location.reload()};
+function maps(){$('#ml').innerHTML=[['Коворкинги','коворкинг'],['Библиотеки','библиотека'],['Канцтовары','канцтовары']].map(([a,q])=>`<a target=_blank href="https://2gis.kz/${$('#city').value}/search/${encodeURIComponent(q)}">${a} в 2ГИС</a>`).join('')}
+$('#city').onchange=maps;maps();
+let end=0,iv=0;const show=l=>{const s=Math.max(0,Math.round(l/1000));$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function beep(){const a=new AudioContext();[0,.4,.8].forEach(t=>{const o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.25)})}
+$('#ts').onclick=()=>{if(iv){clearInterval(iv);iv=0;$('#ts').textContent='Старт';return}
+  end=end||Date.now()+(+$('#tm').value||25)*60000;$('#ts').textContent='Пауза';
+  iv=setInterval(()=>{const l=end-Date.now();show(l);if(l<=0){clearInterval(iv);iv=0;end=0;$('#ts').textContent='Старт';beep()}},300)};
+$('#tr').onclick=()=>{clearInterval(iv);iv=0;end=0;$('#ts').textContent='Старт';show((+$('#tm').value||25)*60000)};
+$('#tm').oninput=()=>{if(!iv){end=0;show((+$('#tm').value||25)*60000)}};
+function chat(box,mode,ph){
+  $(box).innerHTML=`<div class=log></div><form class=row style="margin-top:8px"><input placeholder="${ph}" style="flex:4"><button>Отправить</button></form>`;
+  const log=$(box+' .log'),h=[];
+  const say=(t,c)=>{log.insertAdjacentHTML('beforeend',`<div class="m ${c}">${esc(t)}</div>`);log.scrollTop=1e9};
+  const ask=async t=>{say(t,'u');try{const d=await api('ai','POST',{mode:typeof mode=='function'?mode():mode,prompt:t,history:h});h.push({role:'user',content:t},{role:'assistant',content:d.text});say(d.text,'');reload()}catch(x){say(x.message,'')}};
+  $(box+' form').onsubmit=e=>{e.preventDefault();const i=$(box+' input');if(i.value.trim()){ask(i.value);i.value=''}};
+  return ask;
+}
+let AM='study';const AD={study:'Объясняет учебные темы',summary:'Сокращает текст и выделяет главное',ideas:'Идеи для проектов и исследований',english:'Учит английскому и исправляет ошибки',open:'Отвечает на любые вопросы и выполняет задачи: добавляет предметы, задачи, расписание'};
+chat('#ai-box',()=>AM,'Напиши что угодно...');
+document.querySelectorAll('#aim [data-m]').forEach(b=>b.onclick=()=>{AM=b.dataset.m;document.querySelectorAll('#aim [data-m]').forEach(x=>x.className=x==b?'':'s');$('#aid').textContent=AD[AM]});
+$('#aid').textContent=AD.study;
+$('#an').onclick=async()=>{$('#ant').textContent='Анализирую...';try{$('#ant').textContent=(await api('ai','POST',{mode:'analysis',prompt:'Проанализируй мой прогресс по предметам'})).text}catch(x){$('#ant').textContent=x.message}};
+$('#avf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);await api('avatar','PUT',{avatar:c.toDataURL('image/jpeg',.8)});reload()};im.src=URL.createObjectURL(f)};
+const askSl=chat('#sl-box','slides','Уточнить шаблон...'),askSu=chat('#su-box','support','Расскажи, как ты себя чувствуешь...');
+$('#fp').onsubmit=e=>{e.preventDefault();askSl(`Тема: ${$('#pt').value}. Стиль: ${$('#ps').value||'любой'}. Слайдов: ${$('#pn2').value}.`)};
+async function mood(n){
+  await api('mood','POST',{level:n});await reload();
+  $('#tip').style.display='block';$('#tip').textContent='Подбираю совет на день...';
+  try{const d=await api('ai','POST',{mode:'support',prompt:`Моё настроение сегодня ${n} из 5. Дай короткий совет на день.`});$('#tip').textContent=d.text}catch{ $('#tip').style.display='none' }
+}
+setInterval(()=>{if(S&&!document.hidden)api('beat','POST')},30000);
+let LX=innerWidth/2,LY=innerHeight/2;
+function boom(){for(let i=0;i<26;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${LX}px;top:${LY}px;background:${['#7c4dff','#ff5cc8','#67e8f9','#fde047'][i%4]};--x:${Math.random()*260-130}px;--y:${Math.random()*-180-20}px`;document.body.append(e);setTimeout(()=>e.remove(),1000)}}
+document.addEventListener('pointermove',e=>{LX=e.clientX;LY=e.clientY;const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}const a=$('#aura');a.style.setProperty('--cx',e.clientX+'px');a.style.setProperty('--cy',e.clientY+'px')});
+setInterval(()=>{if(document.hidden)return;const e=document.createElement('i');e.className='sp';e.style.cssText=`left:${Math.random()*100}vw;--s:${4+Math.random()*8}px;--c:${['#ff5cc8','#7c4dff','#67e8f9'][Math.random()*3|0]};--t:${7+Math.random()*6}s;--x:${Math.random()*80-40}px`;document.body.append(e);setTimeout(()=>e.remove(),14000)},500);
+function setTheme(v){document.documentElement.dataset.theme=v;$('#tsw').dataset.v=v;document.querySelectorAll('#tsw button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));try{localStorage.uwTheme=v}catch{}}
+document.querySelectorAll('#tsw button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
+{let v='light';try{v=localStorage.uwTheme||'light'}catch{}setTheme(v)}
+if(window.lucide)lucide.createIcons();
+start();
+</script><script src="/features.js?v=2"></script></body></html>

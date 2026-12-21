@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>UNIWAY Admin</title>
+<style>
+body{font:13px system-ui,sans-serif;padding:16px;background:#fff7ed;color:#0f172a}
+h1,h2{color:#1e3a8a}table{border-collapse:collapse;margin:8px 0 24px;background:#fff}
+td,th{border:1px solid #fed7aa;padding:4px 8px;text-align:left}th{background:#dbeafe}
+input,button{padding:8px;border-radius:8px;border:1px solid #fed7aa}button{background:#f97316;color:#fff;border:0}
+</style>
+<h1>UNIWAY — база данных студентов</h1>
+<input id="k" type="password" placeholder="ADMIN_KEY"> <button onclick="go()">Открыть</button>
+<div id="o"></div>
+<script>
+async function go() {
+  const r = await fetch('/api/admin?key=' + encodeURIComponent(k.value));
+  if (!r.ok) { o.textContent = 'Неверный ключ'; return; }
+  const d = await r.json(), e = (v) => String(v ?? '').replace(/</g, '&lt;');
+  o.innerHTML = Object.entries(d).map(([t, rows]) =>
+    `<h2>${t} (${rows.length})</h2><table><tr>${rows[0] ? Object.keys(rows[0]).map((c) => `<th>${c}</th>`).join('') : ''}</tr>` +
+    rows.map((r) => `<tr>${Object.values(r).map((v) => `<td>${e(v)}</td>`).join('')}</tr>`).join('') + '</table>').join('');
+}
+</script>
